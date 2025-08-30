@@ -1,0 +1,33 @@
+modules = ["python-3.11"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Girls-Only Bot"
+
+[[workflows.workflow]]
+name = "Girls-Only Bot"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "DISCORD_BOT_TOKEN=\"MTQxMTE4ODIzMDc0NDgzODI3Nw.GHOEEN.evNam_hggnnXo2aCVBQaZcl4wKn_fIr0m-R7-w\" python girls_only_bot.py"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
